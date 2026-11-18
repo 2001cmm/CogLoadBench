@@ -1,0 +1,31 @@
+# Local data and generated experiments
+config.yaml
+data/
+results/
+cache/
+checkpoints/
+external_reproductions/
+core_restoration_*/
+*.pt
+*.pth
+*.pkl
+*.npy
+*.npz
+*.edf
+*.set
+*.fdt
+*.zip
+*.log
+# Environments and tooling
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.idea/
+.vscode/

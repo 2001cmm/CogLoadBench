@@ -1,0 +1,2 @@
+# Dependencies remain declared in pyproject.toml.
+-e .
