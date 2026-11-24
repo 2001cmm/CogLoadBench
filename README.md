@@ -48,7 +48,7 @@ python -m venv .venv
 python -m pip install .
 ```
 
-For PyTorch builds and tested dependency versions, see [installation notes](docs/testing.md).
+For PyTorch builds and tested dependency versions, see [installation notes](docs/installation.md).
 
 ## Benchmark results
 

@@ -24,7 +24,7 @@
 | EEG-Deformer | hybrid | `broadband_identity` | [12](https://doi.org/10.1109/JBHI.2024.3504604) |
 | CAMFT-EEG | transformer | `camft_psd_sampen_5bands` | [13](https://doi.org/10.1016/j.bspc.2026.110666) |
 
-`external_reproductions/` 表示可选的外部复现源码目录，用于来源对照测试。
+`external_reproductions/` 表示可选的外部复现源码目录，用于本地来源对照。
 来源实现与统一基准的输入、训练和评价差异记录在上方 CSV 中。
 
 ## 注册方法

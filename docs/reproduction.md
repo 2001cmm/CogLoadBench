@@ -33,7 +33,7 @@ cuDNN 91002、RTX 5060 Ti；NumPy 2.1.3、SciPy 1.15.3、scikit-learn 1.6.1。
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -c constraints-tested-py313.txt ".[dev]"
+python -m pip install -c constraints-tested-py313.txt .
 python -m pip check
 git rev-parse HEAD
 

@@ -47,7 +47,7 @@ python -m venv .venv
 python -m pip install .
 ```
 
-PyTorch 安装及已测依赖版本见[安装说明](docs/testing.md)。
+PyTorch 安装及已测依赖版本见[安装说明](docs/installation.md)。
 
 ## 基准结果
 
