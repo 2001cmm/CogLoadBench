@@ -6,23 +6,23 @@
 
 | 模型 | 家族 | 输入适配器 | 参考文献 |
 |---|---|---|---|
-| Poly-SVM | classical | `cldrive_handcrafted_40` | [1] |
-| Shrinkage-LDA | classical | `cldrive_handcrafted_40` | [1] |
-| Random-Forest | classical | `cldrive_handcrafted_40` | [1] |
-| Topological-FC | topological | `topological_fc_landscape` | [2] |
-| MLP-Torch | mlp | `cldrive_handcrafted_40` | [1] |
-| Energy-EoE-MLP | classical | `energy_eoe_tau2_states3` | [3] |
-| ResNet-Feature | cnn | `cldrive_handcrafted_40` | [1] |
-| EEGNet | cnn | `broadband_identity` | [4] |
-| ShallowConvNet | cnn | `broadband_identity` | [5] |
-| Lightweight-1D-CNN | cnn | `broadband_identity` | [6] |
-| EEG-TNet | hybrid | `eeg_tnet_fragments_64` | [7] |
-| DHPL-Net | hybrid | `dhpl_psd_statistics_9` | [8] |
-| Bayesian-FC-GCN | graph | `beta_band_bdeu_v1` | [9] |
-| HINSS-MDM | riemannian | `broadband_identity` | [10] |
-| CLARE-Transformer | transformer | `clare_handcrafted_41` | [11] |
-| EEG-Deformer | hybrid | `broadband_identity` | [12] |
-| CAMFT-EEG | transformer | `camft_psd_sampen_5bands` | [13] |
+| Poly-SVM | classical | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
+| Shrinkage-LDA | classical | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
+| Random-Forest | classical | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
+| Topological-FC | topological | `topological_fc_landscape` | [2](https://doi.org/10.1109/TIM.2023.3265114) |
+| MLP-Torch | mlp | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
+| Energy-EoE-MLP | classical | `energy_eoe_tau2_states3` | [3](https://doi.org/10.1038/s41598-024-69919-x) |
+| ResNet-Feature | cnn | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
+| EEGNet | cnn | `broadband_identity` | [4](https://doi.org/10.1038/s41598-026-52330-z) |
+| ShallowConvNet | cnn | `broadband_identity` | [5](https://doi.org/10.1109/SMC58881.2025.11343651) |
+| Lightweight-1D-CNN | cnn | `broadband_identity` | [6](https://doi.org/10.1016/j.bspc.2022.103494) |
+| EEG-TNet | hybrid | `eeg_tnet_fragments_64` | [7](https://doi.org/10.3389/fnins.2022.869522) |
+| DHPL-Net | hybrid | `dhpl_psd_statistics_9` | [8](https://doi.org/10.1016/j.eswa.2025.127563) |
+| Bayesian-FC-GCN | graph | `beta_band_bdeu_v1` | [9](https://doi.org/10.3390/signals5020016) |
+| HINSS-MDM | riemannian | `broadband_identity` | [10](https://doi.org/10.1038/s41597-022-01898-y) |
+| CLARE-Transformer | transformer | `clare_handcrafted_41` | [11](https://doi.org/10.1109/TCDS.2025.3555517) |
+| EEG-Deformer | hybrid | `broadband_identity` | [12](https://doi.org/10.1109/JBHI.2024.3504604) |
+| CAMFT-EEG | transformer | `camft_psd_sampen_5bands` | [13](https://doi.org/10.1016/j.bspc.2026.110666) |
 
 `external_reproductions/` 表示可选的外部复现源码目录，用于来源对照测试。
 来源实现与统一基准的输入、训练和评价差异记录在上方 CSV 中。
