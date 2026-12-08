@@ -13,14 +13,16 @@ python examples/EEGNet_train.py --config config.yaml --scenario stew_condition2 
 python examples/train_model.py --model CAMFT-EEG --config config.yaml --scenario stew_condition2 --protocol P2
 ```
 
+LSQR-LDA 的历史模型 ID 为 `Shrinkage-LDA`；旧脚本 `Shrinkage_LDA_train.py` 仍可使用。
+
 各脚本共用同一个训练入口，支持 `--config`、`--scenario`、`--protocol P1/P2/P3`、
 `--device`、`--prepare-only`。准备模式仍需要真实数据，会生成缓存和任务计划。
 P4 使用原有专用迁移命令。详细输入要求和 API 说明见 [接口指南](../docs/api.md)。
 
-| 注册模型 | 训练脚本 |
+| 模型名称 | 训练脚本 |
 |---|---|
 | Poly-SVM | [Poly_SVM_train.py](Poly_SVM_train.py) |
-| Shrinkage-LDA | [Shrinkage_LDA_train.py](Shrinkage_LDA_train.py) |
+| LSQR-LDA | [LSQR_LDA_train.py](LSQR_LDA_train.py) |
 | Random-Forest | [Random_Forest_train.py](Random_Forest_train.py) |
 | Topological-FC | [Topological_FC_train.py](Topological_FC_train.py) |
 | MLP-Torch | [MLP_Torch_train.py](MLP_Torch_train.py) |

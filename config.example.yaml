@@ -501,7 +501,7 @@ models:
       softmax_temperature: 1.0
       cache_size: 2048
   Shrinkage-LDA:
-    display_name: Shrinkage-LDA
+    display_name: LSQR-LDA
     family: classical
     backend: sklearn
     input_view: broadband
@@ -513,9 +513,8 @@ models:
     implementation_status: fidelity_verified
     source_reference: Angkan et al. 2024, CL-Drive LDA baseline
     reproduction_reference: external_reproductions/paper_faithful_single_file_models/cldrive_lda.py
-    adaptation_note: The supplied source is LinearDiscriminantAnalysis(solver=lsqr)
-      without an explicit shrinkage argument; the Table IV name is retained as the
-      row label.
+    adaptation_note: LSQR solver without explicit shrinkage. Displayed as LSQR-LDA;
+      legacy model ID Shrinkage-LDA is retained for compatibility.
     params:
       solver: lsqr
   Random-Forest:

@@ -261,14 +261,11 @@ class SvmPoly(SvmRbf):
 # Source: local paper-based reconstruction: cldrive_lda.py
 # Model-source terms: see THIRD_PARTY_NOTICES.md.
 class WoasLda(_SklearnWrapper):
-    """CL-Drive LDA baseline, migrated from ``cldrive_lda.py``.
+    """LSQR-LDA baseline from the CL-Drive reconstruction.
 
-    The reproduction builds ``LinearDiscriminantAnalysis(solver="lsqr")`` with no
-    shrinkage, and that is what is migrated. Note the mismatch with the frozen model id:
-    "wOAS" names a weighted oracle-approximating-shrinkage covariance estimator, which
-    this estimator does not use. The id is kept because it is frozen; the estimator is
-    kept because the reproduction is the migration basis. The gap is recorded in the
-    model's ``unverified_reason`` rather than resolved by changing either one.
+    The default estimator uses ``LinearDiscriminantAnalysis(solver="lsqr")``
+    without explicit shrinkage. The legacy class name and ``Shrinkage-LDA``
+    model ID are retained for existing configurations, results and checkpoints.
     """
 
     model_id = "Shrinkage-LDA"

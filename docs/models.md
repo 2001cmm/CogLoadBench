@@ -1,13 +1,14 @@
 # 模型索引
 
 模型通过配置中的构造函数和输入适配器注册。
+LSQR-LDA 使用 LSQR 求解器，不启用显式收缩；历史模型 ID `Shrinkage-LDA` 保留用于命令、配置、检查点和结果文件兼容。
 完整来源及适配说明见 [model_provenance.csv](model_provenance.csv)。
 代码许可及第三方署名见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
 
 | 模型 | 家族 | 输入适配器 | 参考文献 |
 |---|---|---|---|
 | Poly-SVM | classical | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
-| Shrinkage-LDA | classical | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
+| LSQR-LDA | classical | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
 | Random-Forest | classical | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |
 | Topological-FC | topological | `topological_fc_landscape` | [2](https://doi.org/10.1109/TIM.2023.3265114) |
 | MLP-Torch | mlp | `cldrive_handcrafted_40` | [1](https://doi.org/10.1109/TITS.2023.3345846) |

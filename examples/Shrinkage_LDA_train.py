@@ -1,4 +1,4 @@
-"""Train Shrinkage-LDA through the shared benchmark pipeline."""
+"""Legacy training entry for LSQR-LDA; retains the Shrinkage-LDA model ID."""
 from train_model import main
 
 if __name__ == "__main__":

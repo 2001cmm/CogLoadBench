@@ -16,12 +16,12 @@ convolutional networks, graph networks and Transformers.
 
 ## Models and source papers
 
-Model names link to the source studies used by this library. Benchmark adaptations are described in the [model index](docs/models.md).
+Model names link to the source studies used by this library. Benchmark adaptations are described in the [model index](docs/models.md). LSQR-LDA retains the legacy model ID `Shrinkage-LDA` in commands, configurations and result files.
 
 | Model (paper link) | Family |
 |---|---|
 | [Poly-SVM](https://doi.org/10.1109/TITS.2023.3345846) | Classical |
-| [Shrinkage-LDA](https://doi.org/10.1109/TITS.2023.3345846) | Classical |
+| [LSQR-LDA](https://doi.org/10.1109/TITS.2023.3345846) | Classical |
 | [Random-Forest](https://doi.org/10.1109/TITS.2023.3345846) | Classical |
 | [Topological-FC](https://doi.org/10.1109/TIM.2023.3265114) | Topological |
 | [MLP-Torch](https://doi.org/10.1109/TITS.2023.3345846) | MLP |
@@ -78,7 +78,7 @@ Columns: R = rating, D = difficulty, C = condition; COG-M/N = MATB/N-back. Suffi
 | Model | CLDrive-R3 | CLDrive-D3 | CLARE-R3 | COG-M3 | COG-N3 | EEGMAT | Neuro | STEW-C2 | STEW-R2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Poly-SVM | 36.48 ± 6.66 | 35.49 ± 5.96 | 35.97 ± 6.64 | 40.02 ± 7.21 | 35.36 ± 3.61 | 53.94 ± 9.23 | 39.08 ± 7.45 | 49.58 ± 7.80 | 53.48 ± 14.34 |
-| Shrinkage-LDA | 41.61 ± 12.15 | 44.59 ± 10.69 | 35.49 ± 5.33 | 50.30 ± 8.90 | 39.78 ± 7.13 | 68.75 ± 16.71 | 43.54 ± 6.15 | 78.19 ± 16.23 | 74.00 ± 20.44 |
+| LSQR-LDA | 41.61 ± 12.15 | 44.59 ± 10.69 | 35.49 ± 5.33 | 50.30 ± 8.90 | 39.78 ± 7.13 | 68.75 ± 16.71 | 43.54 ± 6.15 | 78.19 ± 16.23 | 74.00 ± 20.44 |
 | Random-Forest | 38.14 ± 9.10 | 47.75 ± 9.37 | 35.62 ± 5.62 | 54.97 ± 11.53 | 36.65 ± 10.86 | 68.29 ± 22.08 | 47.26 ± 7.26 | 80.42 ± 16.81 | 75.56 ± 16.88 |
 | Topological-FC | 36.58 ± 6.59 | 35.58 ± 5.95 | 35.75 ± 6.36 | 46.12 ± 6.10 | 35.66 ± 5.62 | 57.87 ± 15.16 | PNA | 60.07 ± 13.27 | 61.93 ± 15.58 |
 | MLP-Torch | 44.82 ± 11.43 | 46.41 ± 10.61 | 32.02 ± 10.49 | 51.75 ± 10.32 | 38.98 ± 7.84 | 71.99 ± 17.61 | 46.64 ± 6.10 | 74.10 ± 19.77 | 71.19 ± 21.74 |
@@ -103,7 +103,7 @@ Columns: R = rating, D = difficulty, C = condition; COG-M/N = MATB/N-back. Suffi
 | Model | CLDrive-R3 | CLDrive-D3 | CLARE-R3 | COG-M3 | COG-N3 | EEGMAT | Neuro | STEW-C2 | STEW-R2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Poly-SVM | 33.73 ± 1.15 | 34.72 ± 1.48 | 33.88 ± 1.71 | 41.89 ± 5.04 | 39.22 ± 5.43 | 51.85 ± 4.04 | 38.27 ± 1.88 | 53.82 ± 6.03 | 53.57 ± 5.12 |
-| Shrinkage-LDA | 51.74 ± 14.87 | 73.62 ± 5.35 | 36.58 ± 5.60 | 64.80 ± 22.25 | 57.46 ± 18.61 | 51.62 ± 15.15 | 32.62 ± 1.53 | 64.17 ± 20.66 | 65.32 ± 20.72 |
+| LSQR-LDA | 51.74 ± 14.87 | 73.62 ± 5.35 | 36.58 ± 5.60 | 64.80 ± 22.25 | 57.46 ± 18.61 | 51.62 ± 15.15 | 32.62 ± 1.53 | 64.17 ± 20.66 | 65.32 ± 20.72 |
 | Random-Forest | 49.23 ± 14.40 | 74.18 ± 7.06 | 34.40 ± 4.10 | 91.50 ± 3.42 | 84.33 ± 9.27 | 99.31 ± 2.34 | 75.73 ± 6.86 | 99.38 ± 1.77 | 99.37 ± 1.84 |
 | Topological-FC | 37.01 ± 3.87 | 41.95 ± 8.48 | 32.81 ± 2.35 | 57.60 ± 5.38 | 49.24 ± 7.24 | 77.31 ± 18.75 | PNA | 77.50 ± 15.49 | 77.14 ± 15.36 |
 | MLP-Torch | 51.65 ± 13.55 | 74.50 ± 6.03 | 36.20 ± 5.04 | 91.91 ± 3.74 | 83.13 ± 8.33 | 99.31 ± 3.07 | 77.00 ± 5.80 | 99.31 ± 1.37 | 99.29 ± 1.38 |
