@@ -53,15 +53,15 @@ For PyTorch builds and tested dependency versions, see [installation notes](docs
 ## Benchmark results
 
 The reference results include Poly-SVM and the repaired DHPL-Net, Bayesian-FC-GCN,
-EEG-Deformer and CAMFT-EEG implementations. Results were last updated on 2026-11-20.
+EEG-Deformer and CAMFT-EEG implementations. Results were last updated on 2026-12-02, including ShallowConvNet P3/P4 supplements.
 
 | Protocol | Evaluation | Scored combinations | PNA |
 |---|---|---:|---:|
 | P1 | Cross-subject | 149 | 4 |
 | P2 | Within-subject | 149 | 4 |
-| P3 | Cross-session, COG-BCI main experiments | 8 | 0 |
-| P3 | Cross-session, CLARE supplementary experiments | 4 | 0 |
-| P4 | Cross-dataset | 8 | 0 |
+| P3 | Cross-session, COG-BCI main experiments | 10 | 0 |
+| P3 | Cross-session, CLARE supplementary experiments | 5 | 0 |
+| P4 | Cross-dataset | 10 | 0 |
 
 A combination is one scenario, protocol, model and seed. PNA marks combinations
 that do not meet the method's applicability requirements.
@@ -129,6 +129,7 @@ Columns: R = rating, D = difficulty, C = condition; COG-M/N = MATB/N-back. Suffi
 |---|---:|---:|---:|
 | Poly-SVM | 35.17 ± 6.31 | 34.50 ± 5.14 | 33.20 ± 4.47 |
 | EEGNet | 45.58 ± 8.14 | 35.98 ± 5.25 | 35.95 ± 5.52 |
+| ShallowConvNet | 42.34 ± 8.31 | 36.14 ± 5.78 | 32.57 ± 3.13 |
 | DHPL-Net | 51.14 ± 8.39 | 38.79 ± 4.85 | 37.97 ± 6.21 |
 | CAMFT-EEG | 54.75 ± 9.68 | 40.64 ± 9.35 | 33.33 ± 5.66 |
 
@@ -141,6 +142,7 @@ Columns: R = rating, D = difficulty, C = condition; COG-M/N = MATB/N-back. Suffi
 |---|---:|---:|
 | Poly-SVM | 35.50 ± 5.35 | 36.52 ± 6.59 |
 | EEGNet | 34.45 ± 4.99 | 29.51 ± 6.93 |
+| ShallowConvNet | 34.14 ± 5.71 | 34.90 ± 6.84 |
 | DHPL-Net | 35.46 ± 5.91 | 37.81 ± 5.02 |
 | CAMFT-EEG | 33.69 ± 2.47 | 32.80 ± 3.29 |
 

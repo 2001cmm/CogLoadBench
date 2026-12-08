@@ -434,10 +434,17 @@ protocols:
     models:
     - Poly-SVM
     - EEGNet
+    - ShallowConvNet
     - DHPL-Net
     - CAMFT-EEG
   P4:
     enabled: false
+    models:
+    - Poly-SVM
+    - EEGNet
+    - ShallowConvNet
+    - DHPL-Net
+    - CAMFT-EEG
     pairs:
     - source: cldrive_rating3
       target: clare_rating3

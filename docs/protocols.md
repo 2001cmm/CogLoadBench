@@ -12,3 +12,8 @@
 需要拟合的变换只读取训练角色，窗口概率先聚合到评价原子，再计算被试指标。
 
 参数定义见 `config.example.yaml`。
+
+P3/P4 默认比较 Poly-SVM、EEGNet、ShallowConvNet、DHPL-Net 和 CAMFT-EEG。
+P3 包括 COG-BCI 主实验与 CLARE 补充实验；P4 为 CLDrive 与 CLARE 双向迁移。
+P4 使用 `splits-p4` 和 `plan-p4` 专用命令，`plan-p4` 省略 `--model` 时使用配置中的默认清单。
+完整命令见[结果与复现](reproduction.md)。

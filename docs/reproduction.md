@@ -1,10 +1,10 @@
 # 结果与复现
 
-截至 **2026-11-20**：17 个模型、318 个有效结果单元、8 个 PNA，来自 22,146 次成功运行。
-CLARE 跨会话的 DHPL-Net、CAMFT-EEG 已完成修复版各 35 折；SVM 使用 Poly-SVM。
+截至 **2026-12-02**：17 个模型、323 个有效结果单元、8 个 PNA，来自 22,365 次成功运行。
+已纳入 ShallowConvNet 的 COG-BCI 主 P3、CLARE 补充 P3 和双向 P4；新增 219 次成功运行，原 318 项成绩保持不变。SVM 使用 Poly-SVM。
 
 - [参考成绩](reproduction/results.csv)：BACC、BACC-adj、Macro-F1、ACC 的被试均值和标准差，数值为比例。
-- [逐项版本](reproduction/versions.csv)：326 个组合的状态、预期/完成折数、原始配置及代码 hash。
+- [逐项版本](reproduction/versions.csv)：331 个组合的状态、预期/完成折数、原始配置及代码 hash。
 - [版本与环境](reproduction/reference.json)：代码基线提交、配置校验值、原运行环境和文件校验值。
 - [实验配置](../config.example.yaml)：数据、划分、训练和模型参数；只需按下文填写本地路径并完成数据验收。
 
@@ -12,9 +12,9 @@ CLARE 跨会话的 DHPL-Net、CAMFT-EEG 已完成修复版各 35 折；SVM 使�
 |---|---:|---:|
 | P1 跨被试 | 149 | 4 |
 | P2 被试内 | 149 | 4 |
-| P3 COG-BCI 主实验 | 8 | 0 |
-| P3 CLARE 补充实验 | 4 | 0 |
-| P4 跨数据集 | 8 | 0 |
+| P3 COG-BCI 主实验 | 10 | 0 |
+| P3 CLARE 补充实验 | 5 | 0 |
+| P4 跨数据集 | 10 | 0 |
 
 ## 版本与环境
 
@@ -23,6 +23,7 @@ CLARE 跨会话的 DHPL-Net、CAMFT-EEG 已完成修复版各 35 折；SVM 使�
 历史成绩分别来自原有 12 个模型、Poly-SVM 重跑和四个修复模型重跑，真实来源见版本表。
 当前配置的数据集定义、训练参数、模型构造器及参数已与这 17 个模型的来源配置核对；
 旧配置 P3 模型清单中的 `SVM-RBF` 已由新的 `Poly-SVM` 运行取代。
+ShallowConvNet 沿用现有实现，通过 P3/P4 的通用入口运行；无需额外模型文件。
 本地路径、验收记录及代码整理会改变 hash，历史 hash 不等于当前提交号或新运行的 hash。
 
 原训练环境为 Windows 11、Python 3.13.9、PyTorch 2.9.0+cu128、CUDA 12.8、
@@ -64,7 +65,7 @@ python -m cogloadbench --config config.yaml acceptance --freeze
 python -m cogloadbench --config config.yaml pipeline --scenario cldrive_rating3 --scenario cldrive_difficulty3 --scenario clare_rating3 --scenario cog_matb3 --scenario cog_nback3 --scenario eegmat_rest_math2 --scenario neuro_difficulty3 --scenario stew_condition2 --scenario stew_rating2 --protocol P1 --protocol P2 --device cuda
 ```
 
-P3：默认使用配置中的 Poly-SVM、EEGNet、DHPL-Net、CAMFT-EEG 四个模型。
+P3：默认使用配置中的 Poly-SVM、EEGNet、ShallowConvNet、DHPL-Net、CAMFT-EEG 五个模型。COG-BCI 每个模型、每个场景 87 折，CLARE 补充实验每个模型 35 折、纳入 10 名符合条件的受试者。
 
 ```powershell
 python -m cogloadbench --config config.yaml pipeline --scenario cog_matb3 --scenario cog_nback3 --scenario clare_rating3 --protocol P3 --device cuda
@@ -76,16 +77,16 @@ python -m cogloadbench --config config.yaml pipeline --scenario cog_matb3 --scen
 python -m cogloadbench --config config.yaml pipeline --scenario clare_rating3 --model DHPL-Net --protocol P3 --device cuda
 ```
 
-P4：CLDrive 与 CLARE 的三分类双向迁移，每个方向四个模型、各五折。
+P4：CLDrive 与 CLARE 的三分类双向迁移，每个方向五个模型、各五折。配置中的默认模型清单与 P3 相同。
 显式命令执行迁移实验，P1–P3 的 `pipeline` 不会启动 P4。
 
 ```powershell
 python -m cogloadbench --config config.yaml splits-p4 --source cldrive_rating3 --target clare_rating3
-python -m cogloadbench --config config.yaml plan-p4 --source cldrive_rating3 --target clare_rating3 --model Poly-SVM --model EEGNet --model DHPL-Net --model CAMFT-EEG --output results/p4_cldrive_to_clare.csv
+python -m cogloadbench --config config.yaml plan-p4 --source cldrive_rating3 --target clare_rating3 --model Poly-SVM --model EEGNet --model ShallowConvNet --model DHPL-Net --model CAMFT-EEG --output results/p4_cldrive_to_clare.csv
 python -m cogloadbench --config config.yaml execute --plan results/p4_cldrive_to_clare.csv --device cuda --retry-failed
 
 python -m cogloadbench --config config.yaml splits-p4 --source clare_rating3 --target cldrive_rating3
-python -m cogloadbench --config config.yaml plan-p4 --source clare_rating3 --target cldrive_rating3 --model Poly-SVM --model EEGNet --model DHPL-Net --model CAMFT-EEG --output results/p4_clare_to_cldrive.csv
+python -m cogloadbench --config config.yaml plan-p4 --source clare_rating3 --target cldrive_rating3 --model Poly-SVM --model EEGNet --model ShallowConvNet --model DHPL-Net --model CAMFT-EEG --output results/p4_clare_to_cldrive.csv
 python -m cogloadbench --config config.yaml execute --plan results/p4_clare_to_cldrive.csv --device cuda --retry-failed
 ```
 
